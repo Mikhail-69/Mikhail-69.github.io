@@ -29,6 +29,41 @@ header {
     padding: 2rem 0;
     text-align: center;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    position: relative;
+}
+
+.profile-badge {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    z-index: 2;
+}
+
+.profile-badge a {
+    display: inline-block;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.profile-badge a:hover,
+.profile-badge a:focus-visible {
+    background: rgba(255, 255, 255, 0.32);
+}
+
+.profile-badge .profile-name {
+    font-weight: 600;
+}
+
+@media (max-width: 700px) {
+    .profile-badge {
+        position: static;
+        margin-bottom: 1rem;
+    }
 }
 
 header h1 {
