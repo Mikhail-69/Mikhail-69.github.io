@@ -1,0 +1,64 @@
+# CHANGELOG проекта «Мобильная разработка»
+
+Текущий этап описан по состоянию на 2026-12-10.
+
+## Что уже реализовано (текущий этап)
+
+### Сайт (GitHub Pages, `Mikhail-69/Mikhail-69.github.io`)
+
+- Существующие учебные страницы: `index.html`, `auth.html`, `register.html`, `firebase.html`, `firebase-realtime.html`, `supabase.html`, `supabase-realtime.html`.
+- Вход через Google и GitHub (Firebase Auth, compat SDK), профиль пользователя, выход.
+- Firebase Realtime Database: чтение и добавление записей.
+- Отдельная страница `firestore.html` + `js/firestore.js` + `js/firestore-data.js`: вход через Google/GitHub и чтение/добавление/удаление записей Cloud Firestore после входа.
+- Правила безопасности Firestore в `firestore.rules`: чтение только авторизованным, создание с валидацией полей и `ownerUid`, удаление/изменение только владельцем.
+- Тесты логики формы: `tests/firestore-data.test.js`, запуск через `npm run test:web`.
+
+### Flutter-приложение (`flutter_project/`)
+
+- Вход через Firebase Auth: Google (web + Android), GitHub (web popup, Android через `signInWithProvider`).
+- Экран входа и экран данных после входа.
+- Чтение, добавление и удаление студентов в Cloud Firestore через `StudentRepository`.
+- GIF-индикатор загрузки в `assets/loading.gif`.
+- Firebase-конфигурация: `lib/firebase_options.dart` с `currentPlatform` (web/Android).
+- Виджет-тесты: `test/widget_test.dart` (5 сценариев).
+- Flutter Web-платформа добавлена, сборка проверена.
+
+### CI/CD
+
+- `.github/workflows/android-release.yml` — сборка Android APK Flutter.
+- `.github/workflows/flutter-web-pages.yml` — сборка Flutter Web и публикация сайта + `/flutter/` на GitHub Pages через `actions/deploy-pages`.
+- `.github/workflows/java-android.yml` — сборка и тесты отдельного Java-проекта, артефакт debug APK.
+
+### Java Android (`Java_приложение_Михаил/`)
+
+- Отдельное нативное Android-приложение на Java.
+- `EditText` + `FloatingActionButton`: кнопка увеличивает счётчик и обновляет текст (`Нажатий: N` или `Текст (N)`).
+- Unit-тесты `CounterModelTest`.
+- Сборка `assembleDebug` и APK проверены.
+
+### Проверки, которые проходят
+
+- `npm run test:web` — 3/3.
+- `dart analyze` — без ошибок.
+- `flutter test` — 5/5.
+- `flutter build web --release --base-href /flutter/` — успешно.
+- `flutter build apk --debug` — успешно.
+- `./gradlew testDebugUnitTest` и `./gradlew assembleDebug` в Java-проекте — успешно.
+
+### Требует ручных действий (вне репозитория)
+
+- Firebase Console: провайдеры Google/GitHub включены; нужно проверить Firestore Database и опубликовать `firestore.rules`, добавить домен `mikhail-69.github.io` в Authorized domains.
+- Flutter Android: добавить `google-services.json`, SHA-1/SHA-256 и реальный `android.appId` в `firebase_options.dart`.
+- GitHub Pages: переключить `Build and deployment → Source` на `GitHub Actions`, чтобы работал `flutter-web-pages.yml`.
+- GlitchTip и RuStore — отдельные этапы, инструкции готовятся.
+
+## Журнал изменений
+
+### 2026-12-10
+
+- Продолжена работа после Copilot: проверены и исправлены Flutter Firebase-опции (`currentPlatform`), обновлён `main.dart`.
+- Java-приложение переделано под простое `EditText` + `FloatingActionButton` со счётчиком, обновлены layout, manifest, Gradle-зависимости, тесты и README.
+- Повторно пройдены проверки: web-тесты, `dart format/analyze`, `flutter test`, сборки Flutter Web/APK, Java unit-тесты и APK.
+- Добавлен этот `CHANGELOG.md`.
+
+> Правило: при каждом следующем push добавлять новую запись в раздел «Журнал изменений» с датой и кратким списком выполненного.
