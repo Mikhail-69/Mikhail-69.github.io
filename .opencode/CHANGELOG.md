@@ -48,9 +48,9 @@
 ### Требует ручных действий (вне репозитория)
 
 - Firebase Console: провайдеры Google/GitHub включены; нужно проверить Firestore Database и опубликовать `firestore.rules`, добавить домен `mikhail-69.github.io` в Authorized domains.
-- Flutter Android: добавить `google-services.json`, SHA-1/SHA-256 и реальный `android.appId` в `firebase_options.dart`.
+- Flutter Android: Android-приложение в Firebase уже зарегистрировано; нужно скачать `google-services.json`, добавить SHA-1/SHA-256 и реальный `android.appId` в `firebase_options.dart`.
 - GitHub Pages: переключить `Build and deployment → Source` на `GitHub Actions`, чтобы работал `flutter-web-pages.yml`.
-- GlitchTip и RuStore — отдельные этапы, инструкции готовятся.
+- GlitchTip и RuStore — отдельные этапы, подробный план: `.opencode/GLITCHTIP_RUSTORE.md`.
 
 ## Журнал изменений
 
@@ -60,5 +60,10 @@
 - Java-приложение переделано под простое `EditText` + `FloatingActionButton` со счётчиком, обновлены layout, manifest, Gradle-зависимости, тесты и README.
 - Повторно пройдены проверки: web-тесты, `dart format/analyze`, `flutter test`, сборки Flutter Web/APK, Java unit-тесты и APK.
 - Добавлен этот `CHANGELOG.md`.
+
+### 2026-12-10 (второй push)
+
+- Добавлен подробный план подключения GlitchTip (Flutter, web, Java) и RuStore (release-подпись, сборка AAB, консоль, публикация): `.opencode/GLITCHTIP_RUSTORE.md`.
+- Уточнено, что Firebase-провайдеры Google/GitHub уже включены, Android-приложение в Firebase зарегистрировано.
 
 > Правило: при каждом следующем push добавлять новую запись в раздел «Журнал изменений» с датой и кратким списком выполненного.
