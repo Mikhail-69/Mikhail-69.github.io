@@ -66,4 +66,12 @@
 - Добавлен подробный план подключения GlitchTip (Flutter, web, Java) и RuStore (release-подпись, сборка AAB, консоль, публикация): `.opencode/GLITCHTIP_RUSTORE.md`.
 - Уточнено, что Firebase-провайдеры Google/GitHub уже включены, Android-приложение в Firebase зарегистрировано.
 
+### 2026-12-13
+
+- `firestore.rules` расширены на три коллекции: `students`, `students_nastya`, `students_masha`.
+- Коллекция Flutter вынесена в `lib/config/app_config.dart`; `StudentRepository` использует `AppConfig.studentsCollection`.
+- Настроена release-подпись Flutter для RuStore: keystore `~/keystores/college-release.jks`, `android/key.properties` (в `.gitignore`), собран подписанный `app-release.aab`.
+- Workflow GitHub Pages обновлён: надёжное копирование статики и поддержка каталога `auth/`.
+- Проекты Ксюши и Маши подтянуты к текущему уровню: коллекции `students_nastya`/`students_masha`, Firestore-страница, Flutter Firebase Auth + Firestore, web-сборка, тесты, workflow, Java-приложение.
+
 > Правило: при каждом следующем push добавлять новую запись в раздел «Журнал изменений» с датой и кратким списком выполненного.

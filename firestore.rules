@@ -42,5 +42,23 @@ service cloud.firestore {
         && validStudent(request.resource.data);
       allow delete: if signedIn() && resource.data.ownerUid == request.auth.uid;
     }
+
+    match /students_nastya/{studentId} {
+      allow read: if signedIn();
+      allow create: if signedIn() && validStudent(request.resource.data);
+      allow update: if signedIn()
+        && resource.data.ownerUid == request.auth.uid
+        && validStudent(request.resource.data);
+      allow delete: if signedIn() && resource.data.ownerUid == request.auth.uid;
+    }
+
+    match /students_masha/{studentId} {
+      allow read: if signedIn();
+      allow create: if signedIn() && validStudent(request.resource.data);
+      allow update: if signedIn()
+        && resource.data.ownerUid == request.auth.uid
+        && validStudent(request.resource.data);
+      allow delete: if signedIn() && resource.data.ownerUid == request.auth.uid;
+    }
   }
 }

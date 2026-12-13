@@ -47,8 +47,12 @@ jobs:
         working-directory: .
         run: |
           mkdir -p public/flutter
-          cp ./*.html ./*.css ./*.js public/
-          cp -R css js public/
+          find . -maxdepth 1 -name '*.html' -exec cp {} public/ \;
+          find . -maxdepth 1 -name '*.css' -exec cp {} public/ \;
+          find . -maxdepth 1 -name '*.js' -exec cp {} public/ \;
+          if [ -d css ]; then cp -R css public/; fi
+          if [ -d js ]; then cp -R js public/; fi
+          if [ -d auth ]; then cp -R auth public/; fi
           cp -R flutter_project/build/web/. public/flutter/
 
       - name: Upload Pages artifact

@@ -1,6 +1,7 @@
 (function () {
     'use strict';
 
+    var COLLECTION = 'students';
     var auth = null;
     var firestore = null;
     var user = null;
@@ -102,7 +103,7 @@
 
         setBusy(true);
         setStatus(elements.databaseStatus, 'Сохраняем запись…');
-        firestore.collection('students').add({
+        firestore.collection(COLLECTION).add({
             name: parsed.value.name,
             specialty: parsed.value.specialty,
             grad_year: parsed.value.grad_year,
@@ -126,7 +127,7 @@
 
         setStatus(elements.databaseStatus, 'Загружаем записи…');
         elements.reload.disabled = true;
-        return firestore.collection('students')
+        return firestore.collection(COLLECTION)
             .orderBy('createdAt', 'desc')
             .get()
             .then(function (snapshot) {
@@ -178,7 +179,7 @@
         if (!user) return;
         setBusy(true);
         setStatus(elements.databaseStatus, 'Удаляем запись…');
-        firestore.collection('students').doc(id).delete()
+        firestore.collection(COLLECTION).doc(id).delete()
             .then(loadStudents)
             .catch(function (error) {
                 setStatus(elements.databaseStatus, 'Ошибка удаления: ' + error.message, 'error');

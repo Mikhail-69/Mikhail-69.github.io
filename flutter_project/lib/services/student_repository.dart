@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
+import '../config/app_config.dart';
 import '../models/student.dart';
 
 abstract interface class StudentRepository {
@@ -22,7 +23,7 @@ class FirestoreStudentRepository implements StudentRepository {
   final FirebaseFirestore _firestore;
 
   CollectionReference<Map<String, dynamic>> get _students =>
-      _firestore.collection('students');
+      _firestore.collection(AppConfig.studentsCollection);
 
   @override
   Stream<List<Student>> watchStudents() {
