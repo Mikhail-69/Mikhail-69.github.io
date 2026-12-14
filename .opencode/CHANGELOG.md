@@ -74,4 +74,13 @@
 - Workflow GitHub Pages обновлён: надёжное копирование статики и поддержка каталога `auth/`.
 - Проекты Ксюши и Маши подтянуты к текущему уровню: коллекции `students_nastya`/`students_masha`, Firestore-страница, Flutter Firebase Auth + Firestore, web-сборка, тесты, workflow, Java-приложение.
 
+### 2026-12-14
+
+- Firestore Database создана в регионе `europe-west1`; правила из `firestore.rules` опубликованы для `students`, `students_nastya`, `students_masha`.
+- GlitchTip/Sentry подключён во всех трёх приложениях: web (`@sentry/browser`), Flutter (`sentry_flutter 10.8.0`), Java Android (`io.sentry:sentry-android:8.68.0`).
+- Web: добавлен `js/monitoring.js` и локальный `js/sentry.bundle.min.js` (Sentry browser 8.47.0), подключены на всех страницах; environment `mikhail`.
+- Flutter: `SentryFlutter.init` в `main.dart`, DSN через `--dart-define=SENTRY_DSN`, environment `mikhail`, `tracesSampleRate = 0.01`, `enableAutoSessionTracking = false`.
+- Java: Sentry Android auto-init через `AndroidManifest.xml` (DSN, environment, sample rate, отключён auto session tracking).
+- Пересобраны Flutter Web и release AAB с Sentry; `dart analyze`, `flutter test`, Java `assembleDebug` проходят.
+
 > Правило: при каждом следующем push добавлять новую запись в раздел «Журнал изменений» с датой и кратким списком выполненного.
