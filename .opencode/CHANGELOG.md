@@ -82,5 +82,9 @@
 - Flutter: `SentryFlutter.init` в `main.dart`, DSN через `--dart-define=SENTRY_DSN`, environment `mikhail`, `tracesSampleRate = 0.01`, `enableAutoSessionTracking = false`.
 - Java: Sentry Android auto-init через `AndroidManifest.xml` (DSN, environment, sample rate, отключён auto session tracking).
 - Пересобраны Flutter Web и release AAB с Sentry; `dart analyze`, `flutter test`, Java `assembleDebug` проходят.
+- Java: настроена release-подпись через `key.properties` (файл в `.gitignore`), `app/build.gradle.kts` и `.gitignore` обновлены; собраны подписанные APK 8,45 MiB и AAB 5,9 MiB.
+- Добавлена страница `privacy.html` с описанием обработки данных для сайта и приложений; ссылка добавлена в футер `index.html`.
+- В Java-приложение добавлена ссылка «Политика конфиденциальности», открывающая `privacy.html`; release APK пересобран.
+- В RuStore создано приложение `College Java App` и черновик версии `2065026534`: загружен release APK, заполнены технические сведения, карточка, иконка 512×512 и три скриншота 1080×1920, выбрана автоматическая публикация после модерации.
 
 > Правило: при каждом следующем push добавлять новую запись в раздел «Журнал изменений» с датой и кратким списком выполненного.
