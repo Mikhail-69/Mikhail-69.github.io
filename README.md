@@ -1,142 +1,161 @@
-# Меня зовут Михаил Иванов
+# Михаил Иванов
 
-## Вот созданный мною репозиторий. Вы можете перейти к главной странице вот [тут](https://mikhail-69.github.io/)
+Сайт: [mikhail-69.github.io](https://mikhail-69.github.io/)
 
-Репозиторий содержит три части:
+Репозиторий: [Mikhail-69/Mikhail-69.github.io](https://github.com/Mikhail-69/Mikhail-69.github.io)
 
-1. Статический сайт GitHub Pages (корень репозитория).
-2. Веб-страницы с примерами работы с базами данных: Supabase и Firebase.
-3. Мобильное приложение на Flutter и автоматическая сборка APK в GitHub Actions.
+Проект содержит:
+
+1. Статический сайт на GitHub Pages.
+2. Авторизацию через Firebase (Google и GitHub) и работу с Cloud Firestore после входа.
+3. Flutter-приложение с Firebase Auth и Firestore, а также сборку Flutter Web для GitHub Pages.
+4. Простое Android-приложение на Java со счётчиком нажатий.
+5. GitHub Actions для сборки Flutter Web, Flutter APK и Java APK.
+
+## Быстрые ссылки
+
+| Что | Адрес |
+|---|---|
+| Главная страница | https://mikhail-69.github.io/ |
+| Вход через Google/GitHub | https://mikhail-69.github.io/auth.html |
+| Firestore после входа | https://mikhail-69.github.io/firestore.html |
+| Push-уведомления (FCM) | https://mikhail-69.github.io/push.html |
+| Flutter Web | https://mikhail-69.github.io/flutter/ |
+| Политика конфиденциальности | https://mikhail-69.github.io/privacy.html |
+| GitHub Actions | https://github.com/Mikhail-69/Mikhail-69.github.io/actions |
+| Releases с APK | https://github.com/Mikhail-69/Mikhail-69.github.io/releases |
 
 ## Структура
 
-```
+```text
 .
-├── index.html                  # главная страница сайта
-├── supabase.html               # Supabase: select + insert
-├── supabase-realtime.html      # Supabase: те же операции + realtime
-├── firebase.html               # Firebase: select + insert
-├── firebase-realtime.html      # Firebase: те же операции + realtime
-├── css/
-│   └── demo.css                # стили демо-страниц
+├── index.html                  # главная страница
+├── auth.html                   # вход через Google и GitHub
+├── register.html               # регистрация через Google и GitHub
+├── firestore.html              # чтение и запись Firestore после входа
+├── push.html                   # web push: FCM-токен и service worker
+├── firebase-messaging-sw.js    # service worker Firebase Cloud Messaging
+├── privacy.html                # политика конфиденциальности
+├── supabase.html               # дополнительная страница: Supabase
+├── supabase-realtime.html      # дополнительная страница: Supabase Realtime
+├── firebase.html               # дополнительная страница: Realtime Database
+├── firebase-realtime.html      # дополнительная страница: Realtime Database
+├── firestore.rules             # правила доступа Cloud Firestore
+├── css/demo.css                # стили демонстрационных страниц
 ├── js/
+│   ├── auth.js                 # Firebase Auth: Google, GitHub, роли
+│   ├── profile.js              # профиль и выход из аккаунта
+│   ├── firestore.js            # Firestore: чтение, добавление, удаление
+│   ├── firestore-data.js       # валидация полей студента
+│   ├── firebase-config.js      # конфигурация Firebase
+│   ├── push-config.js          # публичный VAPID-ключ для web push
+│   ├── push.js                 # FCM getToken, service worker, токен в Firestore
 │   ├── ui.js                   # общие функции интерфейса
-│   ├── supabase-config.js      # конфигурация Supabase (заполнить)
-│   ├── supabase.js             # логика страницы Supabase
-│   ├── supabase-realtime.js    # логика страницы Supabase Realtime
-│   ├── firebase-config.js      # конфигурация Firebase (заполнить)
-│   ├── firebase.js             # логика страницы Firebase
-│   └── firebase-realtime.js    # логика страницы Firebase Realtime
-├── flutter_project/            # приложение Flutter
+│   └── ...                     # логика страниц Supabase и Firebase
+├── tools/
+│   ├── send_push.js            # отправка FCM из Node.js
+│   ├── send_push.py            # отправка FCM из Python
+│   └── requirements.txt        # зависимости Python
+├── flutter_project/            # Flutter-приложение
+├── Java_приложение_Михаил/     # Android-приложение на Java
 └── .github/workflows/
-    └── android-release.yml     # сборка APK при push в main
+    ├── flutter-web-pages.yml   # Flutter Web + GitHub Pages
+    ├── android-release.yml     # Flutter APK + GitHub Release
+    └── java-android.yml        # Java Android: тесты и APK
 ```
 
-Страницы используют одну сущность — студент: `name`, `specialty`, `grad_year`.
+Основная сущность — студент: `name`, `specialty`, `grad_year`.
 
-## 1. Веб-страницы
+## 1. Web: вход и Firestore
 
-Каждая страница работает без перезагрузки: тега `form` нет, кнопки имеют
-`type="button"` и вызывают JavaScript. Текст из базы вставляется через
-`textContent`, поэтому HTML из записей не исполняется.
+### Авторизация
 
-Локальный запуск:
+На странице `auth.html` доступны кнопки **Google** и **GitHub**. Используется
+Firebase Authentication и `signInWithPopup`. После входа показываются имя,
+почта, UID и роль пользователя; кнопка выхода завершает сессию через
+`signOut()`.
 
-```bash
-python3 -m http.server 8000
-# открыть http://localhost:8000/
-```
+Дополнительно роли `admin` и `viewer` сохраняются в Realtime Database по пути
+`roles/{uid}`. Первый пользователь получает роль `admin`, последующие — `viewer`.
+Подробные ответы по авторизации, ролям и проверочный список — в `LAB2.md`.
 
-### 1.1. Supabase
+### Чтение и запись после входа
 
-1. Зарегистрируйтесь на https://supabase.com и создайте проект.
-2. Откройте SQL Editor и выполните скрипт:
+Страница `firestore.html` работает с коллекцией Cloud Firestore `students`.
 
-```sql
-create table if not exists public.students (
-    id bigint generated by default as identity primary key,
-    name text not null,
-    specialty text not null,
-    grad_year integer not null
-);
+- Пока пользователь не вошёл, список скрыт, а добавление и чтение недоступны.
+- После входа можно читать список и добавлять записи.
+- При добавлении записываются поля `name`, `specialty`, `grad_year`,
+  `ownerUid` и `createdAt`.
+- Удалять запись может только пользователь, чей `uid` совпадает с `ownerUid`.
+- Правила доступа находятся в `firestore.rules`: чтение разрешено только
+  авторизованным, создание — с валидацией полей, изменение и удаление — владельцу.
 
--- Учебный режим: доступ без политик. Только для демонстрации!
-alter table public.students disable row level security;
+Проверить можно на сайте:
 
--- Подписка Realtime на изменения таблицы.
-do $$
-begin
-    if not exists (
-        select 1
-        from pg_publication_tables
-        where pubname = 'supabase_realtime'
-          and schemaname = 'public'
-          and tablename = 'students'
-    ) then
-        alter publication supabase_realtime add table public.students;
-    end if;
-end $$;
-```
+1. Открыть https://mikhail-69.github.io/firestore.html.
+2. Войти через Google или GitHub.
+3. Добавить студента и убедиться, что запись появилась в списке.
+4. Удалить свою запись.
 
-3. В текущей копии Project URL и publishable key уже указаны в
-   `js/supabase-config.js`. Для другого проекта замените эти значения.
-4. Откройте `supabase.html` и `supabase-realtime.html`.
+### Дополнительные страницы
 
-Второй файл дополнительно подписывается на `postgres_changes` и показывает
-журнал изменений. Проверить realtime можно в двух вкладках: добавьте запись
-в одной — список во второй обновится сам.
+Страницы `supabase.html`, `supabase-realtime.html`, `firebase.html` и
+`firebase-realtime.html` оставлены как отдельные учебные примеры работы с
+Supabase и Firebase Realtime Database. Они используют открытые правила только
+для демонстрации с вымышленными данными. Основной сценарий с авторизацией и
+закрытыми правилами — это `auth.html` + `firestore.html`.
 
-### 1.2. Firebase
-
-1. Зарегистрируйтесь на https://console.firebase.google.com и создайте проект.
-2. Databases & Storage -> Realtime Database -> Create Database.
-3. Project settings -> Your apps -> Web app: скопируйте `firebaseConfig`.
-4. В текущей копии конфигурация указана в `js/firebase-config.js`. Для другого
-   проекта замените значения из `firebaseConfig`; `databaseURL` должен совпадать
-   со ссылкой из раздела Realtime Database.
-5. Для учебной работы разрешите доступ к узлу `students` в правилах:
-
-```json
-{
-  "rules": {
-    "students": {
-      ".read": true,
-      ".write": true
-    }
-  }
-}
-```
-
-6. Откройте `firebase.html` и `firebase-realtime.html`.
-
-Обычная страница читает данные один раз (`once('value')`), realtime-версия
-держит подписку (`on('value')`) и пишет журнал событий `child_added`,
-`child_changed`, `child_removed`.
-
-### 1.3. Безопасность
-
-Настройки выше открывают базу на чтение и запись всем. Это допустимо только
-для учебной демонстрации с вымышленными данными. Ключ `service_role` в Supabase
-нельзя вставлять в сайт, коммитить или передавать третьим лицам. Для настоящей
-регистрации используйте Supabase Auth или Firebase Authentication и не храните
-пароли в открытой таблице.
+Публичные ключи Firebase находятся в `js/firebase-config.js`. Они не являются
+секретом: доступ ограничивают правила Firestore. Ключ `service_role` Supabase
+нельзя добавлять в репозиторий или передавать третьим лицам.
 
 ## 2. Flutter-приложение
 
-Приложение `College App` показывает список студентов и позволяет добавлять и
-удалять записи (данные хранятся в памяти). Сборка:
+Приложение `College App` использует:
+
+- Firebase Authentication: вход через Google и GitHub;
+- Cloud Firestore: коллекция `students`;
+- поля записи: `name`, `specialty`, `grad_year`, `ownerUid`, `createdAt`;
+- удаление записи владельцем.
+
+### Flutter Web
+
+Flutter Web собирается командой:
 
 ```bash
 cd flutter_project
 flutter pub get
-flutter run                 # запуск на подключённом устройстве или эмуляторе
-flutter build apk           # debug APK
-flutter build apk --release # release APK
+flutter build web --release --base-href /flutter/
 ```
 
-Готовый файл: `flutter_project/build/app/outputs/flutter-apk/app-release.apk`.
+Готовая версия публикуется на GitHub Pages по адресу
+https://mikhail-69.github.io/flutter/ через workflow
+`.github/workflows/flutter-web-pages.yml`.
 
-Проверки:
+- `FutureBuilder` на странице `PushNotificationsPage` получает FCM-токен, а
+  `Navigator.push` открывает её по кнопке с колокольчиком в AppBar.
+- Входящие foreground-сообщения показываются в карточке «Последнее сообщение».
+
+### Flutter Android
+
+Android-приложение собирается, но для полноценной работы Firebase Auth,
+Firestore и FCM на Android нужно завершить настройку:
+
+1. Зарегистрировать Android-приложение `com.example.college_app` в Firebase
+   Console, проект `college-7ceff`.
+2. Скачать `google-services.json` и положить его в
+   `flutter_project/android/app/google-services.json`.
+3. Заменить `REPLACE_WITH_ANDROID_APP_ID` в
+   `flutter_project/lib/firebase_options.dart` на реальный Android `appId`.
+4. Добавить SHA-1 и SHA-256 ключей в настройки Android-приложения Firebase.
+5. Проверить вход Google/GitHub и работу Firestore на эмуляторе или телефоне.
+
+До выполнения этих шагов Android APK запускается, но Firebase Auth и Firestore
+на Android могут не работать. Flutter Web при этом использует корректную
+web-конфигурацию и доступен на сайте.
+
+### Проверки Flutter
 
 ```bash
 cd flutter_project
@@ -144,27 +163,148 @@ dart analyze
 flutter test
 ```
 
-## 3. GitHub Actions
+APK из GitHub Releases: https://github.com/Mikhail-69/Mikhail-69.github.io/releases
 
-Workflow `.github/workflows/android-release.yml` запускается при push в `main`
-и вручную через вкладку Actions.
+## 3. Java Android
 
-Шаги: установка JDK 21 и Flutter, `flutter pub get`, `flutter analyze`,
-`flutter test`, `flutter build apk --release`. Затем APK загружается как
-артефакт workflow и прикрепляется к GitHub Release с тегом
-`build-<номер запуска>`.
+Проект `Java_приложение_Михаил` — отдельное нативное Android-приложение на Java.
 
-Скачать APK можно двумя способами:
+- `EditText` для ввода текста.
+- `FloatingActionButton` увеличивает счётчик.
+- Результат показывается как `Нажатий: N` или `Текст (N)`.
+- Логика вынесена в `CounterModel`, покрыта unit-тестами `CounterModelTest`.
+- Добавлена ссылка на политику конфиденциальности.
+- Кнопка «Получить FCM-токен» и `CollegeMessagingService` для push-уведомлений;
+  для полноценной работы нужен `google-services.json` и зарегистрированный
+  Android-пакет в Firebase.
 
-- вкладка **Releases** репозитория;
-- страница запуска workflow -> раздел **Artifacts**.
+Команды:
 
-Для создания релиза workflow достаточно стандартного `GITHUB_TOKEN` с правом
-`contents: write`, отдельные секреты не нужны.
+```bash
+cd Java_приложение_Михаил
+./gradlew testDebugUnitTest
+./gradlew assembleDebug
+./gradlew assembleRelease
+```
 
-## 4. Домашнее задание: RuStore
+Release-подпись настраивается через `key.properties`; сам файл и keystore
+добавлены в `.gitignore` и не попадают в репозиторий. Собраны подписанные APK
+и AAB.
 
-Регистрация разработчика на https://www.rustore.ru выполняется через VK ID и
-требует личных данных, поэтому её нужно пройти самостоятельно. Workflow сейчас
-собирает APK с тестовой подписью. Для публикации в RuStore потребуется отдельный
-release keystore и безопасная настройка подписи через GitHub Secrets.
+Приложение `College Java App` версии `1.0(1)` отправлено в RuStore и ожидает
+модерацию. Политика конфиденциальности:
+https://mikhail-69.github.io/privacy.html
+
+## 4. Push-уведомления (Firebase Cloud Messaging)
+
+Веб-страница: https://mikhail-69.github.io/push.html
+
+Что подключено:
+
+- `firebase-messaging-sw.js` — service worker FCM для фоновых уведомлений;
+- `js/push.js` — регистрация worker через `navigator.serviceWorker.register`,
+  запрос разрешения, `getToken({ vapidKey })`, показ foreground-сообщений и
+  сохранение токена в Firestore (`push_tokens`);
+- `js/push-config.js` — публичный VAPID public key;
+- `tools/send_push.js` (Node.js) и `tools/send_push.py` (Python) — отправка через
+  FCM HTTP v1 и Firebase Admin SDK;
+- `firestore.rules` — коллекция `push_tokens`: запись, чтение и удаление только
+  владельцем токена; скрипты используют Admin SDK и обходят клиентские правила.
+
+### Настройка VAPID и правил
+
+1. Firebase Console → Project settings → Cloud Messaging → Web Push certificates
+   → Generate key pair.
+2. Скопировать публичный ключ в `js/push-config.js` (`vapidKey`).
+3. Для Flutter Web передать тот же ключ через
+   `--dart-define=FIREBASE_VAPID_KEY=...` или указать в
+   `flutter_project/lib/config/app_config.dart`.
+4. Опубликовать правила: `firebase deploy --only firestore:rules` или вставить
+   `firestore.rules` в Firebase Console → Firestore Database → Rules.
+
+### Проверка на сайте
+
+1. Открыть `push.html`, нажать «Включить push-уведомления» и разрешить
+   уведомления в браузере.
+2. Скопировать FCM-токен из поля на странице.
+3. Firebase Console → Engage → Messaging → Send test message (или новая
+   кампания) → вставить токен и отправить сообщение.
+4. Чтобы токен сохранился в Firestore для рассылки скриптами, войти через
+   `auth.html` до нажатия кнопки.
+
+### Отправка из Node.js
+
+```bash
+npm install
+export FIREBASE_SERVICE_ACCOUNT=/path/to/serviceAccount.json
+npm run push:send -- --all --title "Заголовок" --body "Текст"
+# один токен:
+node tools/send_push.js --token "FCM_TOKEN" --title "Заголовок" --body "Текст"
+```
+
+### Отправка из Python
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r tools/requirements.txt
+export FIREBASE_SERVICE_ACCOUNT=/path/to/serviceAccount.json
+python3 tools/send_push.py --all --title "Заголовок" --body "Текст"
+```
+
+Сервисный аккаунт: Firebase Console → Project settings → Service accounts →
+Generate new private key. JSON-ключ не коммитится: он добавлен в `.gitignore`
+(`serviceAccount*.json`, `*firebase-adminsdk*.json`). `--all` читает токены из
+коллекции `push_tokens`; `--topic` отправляет в тему FCM. Поддерживаются также
+`--tokens-file` и несколько `--token`.
+
+### Flutter и Java
+
+- Flutter: кнопка с колокольчиком в AppBar открывает `PushNotificationsPage`
+  через `Navigator.push`; `FutureBuilder` запрашивает разрешение и FCM-токен.
+- Java: кнопка «Получить FCM-токен» в `MainActivity`; `CollegeMessagingService`
+  показывает входящие уведомления. Сейчас используется ручная инициализация
+  `FirebaseOptions`; для полноценной работы нужен зарегистрированный
+  Android-пакет и `google-services.json`.
+
+## 5. GitHub Actions
+
+В репозитории три workflow:
+
+| Workflow | Что делает |
+|---|---|
+| `flutter-web-pages.yml` | `dart analyze`, `flutter test`, `flutter build web`, публикация сайта и `/flutter/` на GitHub Pages |
+| `android-release.yml` | `flutter analyze`, `flutter test`, `flutter build apk --release`, APK в artifact и GitHub Release |
+| `java-android.yml` | `./gradlew testDebugUnitTest`, `assembleDebug`, debug APK в artifact |
+
+Flutter-workflow запускаются при каждом push в `main`; Java-workflow — при
+изменениях в `Java_приложение_Михаил` или самом workflow. Любой workflow можно
+запустить вручную через вкладку **Actions**. GitHub Pages настроен на публикацию
+через Actions.
+
+APK Flutter можно скачать в разделе **Releases** или в артефактах запуска.
+Java debug APK доступен в артефактах workflow `Build Java Android app`.
+
+## 6. Локальный запуск сайта
+
+```bash
+python3 -m http.server 8000
+# открыть http://localhost:8000/
+```
+
+Тесты веб-логики:
+
+```bash
+npm run test:web
+```
+
+## 7. Ограничения и безопасность
+
+- Android-версия Flutter требует завершения Firebase-настройки, описанной выше.
+- Страницы Supabase и Firebase Realtime Database используют открытые правила и
+  предназначены только для учебной демонстрации с вымышленными данными.
+- Firestore использует авторизацию и правила из `firestore.rules`.
+- Пароли, `key.properties`, keystore и `service_role`-ключи не хранятся в
+  репозитории.
+- Release-подпись Java-приложения хранится локально; в GitHub попадают только
+  исходники и workflow.

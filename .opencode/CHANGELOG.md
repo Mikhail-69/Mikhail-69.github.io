@@ -87,4 +87,16 @@
 - В Java-приложение добавлена ссылка «Политика конфиденциальности», открывающая `privacy.html`; release APK пересобран.
 - В RuStore создано приложение `College Java App` и черновик версии `2065026534`: загружен release APK, заполнены технические сведения, карточка, иконка 512×512 и три скриншота 1080×1920, выбрана автоматическая публикация после модерации.
 
+### 2026-12-20
+
+- Добавлен блок web push через Firebase Cloud Messaging: `push.html`, `js/push.js`, `js/push-config.js`, `firebase-messaging-sw.js`, ссылки в навигации.
+- `firestore.rules`: добавлена коллекция `push_tokens` с доступом только владельцу; для отправки используется Admin SDK.
+- Добавлены скрипты `tools/send_push.js` (Node.js, `firebase-admin`) и `tools/send_push.py` (Python, `firebase-admin`), `.gitignore` для сервисных ключей.
+- Flutter: добавлены `firebase_messaging 17.2.0`, `PushNotificationsPage` с `FutureBuilder` и переход через `Navigator.push`; widget-тест на открытие страницы и токен.
+- Java: добавлены `firebase-messaging 26.0.3`, `minSdk 24`, кнопка получения FCM-токена, `CollegeMessagingService`; сборки и unit-тесты проходят.
+- README и README Java-приложения обновлены.
+- Проверки: `npm run test:web`, `node --check`, `python3 -m py_compile`, `dart analyze`, `flutter test` (6/6), `flutter build web`, `flutter build apk --debug`, `./gradlew testDebugUnitTest assembleDebug` проходят.
+- Публичный VAPID-ключ прописан в `js/push-config.js` и `AppConfig.firebaseVapidKey`.
+- Осталось вручную: добавить JSON сервисного аккаунта (не в git), опубликовать `firestore.rules`; для Android FCM зарегистрировать пакеты и добавить `google-services.json`.
+
 > Правило: при каждом следующем push добавлять новую запись в раздел «Журнал изменений» с датой и кратким списком выполненного.
