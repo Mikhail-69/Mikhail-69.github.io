@@ -1,6 +1,6 @@
 # CHANGELOG проекта «Мобильная разработка»
 
-Текущий этап описан по состоянию на 2026-12-10.
+Текущий этап описан по состоянию на 2026-12-20.
 
 ## Что уже реализовано (текущий этап)
 
@@ -20,7 +20,7 @@
 - Чтение, добавление и удаление студентов в Cloud Firestore через `StudentRepository`.
 - GIF-индикатор загрузки в `assets/loading.gif`.
 - Firebase-конфигурация: `lib/firebase_options.dart` с `currentPlatform` (web/Android).
-- Виджет-тесты: `test/widget_test.dart` (5 сценариев).
+- Виджет-тесты: `test/widget_test.dart` (6 сценариев).
 - Flutter Web-платформа добавлена, сборка проверена.
 
 ### CI/CD
@@ -40,17 +40,16 @@
 
 - `npm run test:web` — 3/3.
 - `dart analyze` — без ошибок.
-- `flutter test` — 5/5.
+- `flutter test` — 6/6.
 - `flutter build web --release --base-href /flutter/` — успешно.
 - `flutter build apk --debug` — успешно.
 - `./gradlew testDebugUnitTest` и `./gradlew assembleDebug` в Java-проекте — успешно.
 
 ### Требует ручных действий (вне репозитория)
 
-- Firebase Console: провайдеры Google/GitHub включены; нужно проверить Firestore Database и опубликовать `firestore.rules`, добавить домен `mikhail-69.github.io` в Authorized domains.
-- Flutter Android: Android-приложение в Firebase уже зарегистрировано; нужно скачать `google-services.json`, добавить SHA-1/SHA-256 и реальный `android.appId` в `firebase_options.dart`.
-- GitHub Pages: переключить `Build and deployment → Source` на `GitHub Actions`, чтобы работал `flutter-web-pages.yml`.
-- GlitchTip и RuStore — отдельные этапы, подробный план: `.opencode/GLITCHTIP_RUSTORE.md`.
+- Firebase Console: провайдеры Google/GitHub включены; `firestore.rules` (включая `push_tokens`) опубликованы; добавить домен `mikhail-69.github.io` в Authorized domains при необходимости.
+- Flutter Android: приложение зарегистрировано, `google-services.json`, `appId` и debug SHA-1 добавлены; при необходимости добавить SHA-1/SHA-256 release-ключа и проверить на устройстве.
+- GitHub Pages публикуется через Actions (workflow `flutter-web-pages.yml`); GlitchTip настроен, RuStore: приложение ожидает модерации.
 
 ## Журнал изменений
 
@@ -97,6 +96,9 @@
 - README и README Java-приложения обновлены.
 - Проверки: `npm run test:web`, `node --check`, `python3 -m py_compile`, `dart analyze`, `flutter test` (6/6), `flutter build web`, `flutter build apk --debug`, `./gradlew testDebugUnitTest assembleDebug` проходят.
 - Публичный VAPID-ключ прописан в `js/push-config.js` и `AppConfig.firebaseVapidKey`.
-- Осталось вручную: добавить JSON сервисного аккаунта (не в git), опубликовать `firestore.rules`; для Android FCM зарегистрировать пакеты и добавить `google-services.json`.
+- В Firebase Console зарегистрированы Android-приложения `com.example.college_app`, `com.example.college_app_nastya`, `com.example.college_app_masha`, `ru.mikhail.collegejava`, `ru.nastya.collegejava`, `ru.maria.collegejava` (проект `college-7ceff`); для всех добавлен SHA-1 debug-ключа и скачан общий `google-services.json`.
+- `google-services.json` добавлен в `flutter_project/android/app/` и `Java_*/app/`; в `firebase_options.dart` и `FirebasePushConfig` прописаны реальные Android `appId` и API key.
+- Правила `firestore.rules` с `push_tokens` опубликованы в Firebase Console; после push workflow успешно завершились, live-страницы `push.html` и VAPID-ключ доступны на всех трёх сайтах; тестовое сообщение из Firebase Console доставлено на все три сайта (service worker показал уведомление).
+- Осталось вручную: добавить JSON сервисного аккаунта (не в git) для реальной отправки Node.js/Python и при необходимости release SHA-1/SHA-256; проверить FCM на устройстве.
 
 > Правило: при каждом следующем push добавлять новую запись в раздел «Журнал изменений» с датой и кратким списком выполненного.

@@ -18,10 +18,9 @@ class DefaultFirebaseOptions {
     storageBucket: 'college-7ceff.firebasestorage.app',
   );
 
-  // For Android, replace with values from google-services.json / Firebase console.
   static const android = FirebaseOptions(
-    apiKey: 'AIzaSyCRXhx_Zh_ILoyfPUhaRC848qtQo2vw4rQ',
-    appId: '1:193708445957:android:REPLACE_WITH_ANDROID_APP_ID',
+    apiKey: 'AIzaSyCwrjfHisjF7iDU5HF9KoiYhxIw9jYWvhA',
+    appId: '1:193708445957:android:bd3b0b8c19633cecb6276c',
     messagingSenderId: '193708445957',
     projectId: 'college-7ceff',
     databaseURL:
